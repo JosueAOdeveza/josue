@@ -164,6 +164,16 @@ discovery with temporary projects and an intercepted process launcher. It checks
 exclusive routing, command selection, ancestor dependencies and Deno exclusion
 without running compilers, servers or downloads.
 
+## Neovim diagnostics
+
+[diagnostics.lua](../nvim/lua/settings/diagnostics.lua) underlines problems and
+marks them in the sign column. The messages (with source and code) appear as
+virtual lines below the cursor line only, so other lines stay clean; `gl` opens
+the same text in a float and `<leader>dt` toggles diagnostics. `<leader>ca`
+lists LSP code actions: for Python these come from Ruff (for example removing an
+unused import, or disabling a rule for the line). Pyright offers few quick
+fixes, and syntax errors or undefined names have no automatic fix.
+
 ## Neovim TOML language support
 
 Taplo is enabled for TOML through the shared LSP setup, including completion

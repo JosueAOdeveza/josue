@@ -12,9 +12,9 @@ closes the panels and file tree, so Neovim exits.
 
 When the program stops on an uncaught exception, the exception message and
 traceback are also written to the REPL and shown as a notification, because
-diagnostic virtual text (where nvim-dap reports them) is disabled; `gl` on the
-line shows the same text. The adapters (`debugpy` and `js-debug-adapter`) are
-Mason packages that the editor bootstrap installs on every platform.
+nvim-dap reports them as a diagnostic, whose text appears only while the cursor
+is on that line (or with `gl`). The adapters (`debugpy` and `js-debug-adapter`)
+are Mason packages that the editor bootstrap installs on every platform.
 
 ## Keymaps
 
