@@ -116,6 +116,28 @@ return {
         end
         dapui.open()
       end
+      -- Show the end of the program output: the error line of a traceback is
+      -- last, and the window otherwise stays at the top.
+      local function scroll_console()
+        for _, win in ipairs(vim.api.nvim_tabpage_list_wins(0)) do
+          local buf = vim.api.nvim_win_get_buf(win)
+          if vim.bo[buf].filetype == "dapui_console" then
+            vim.api.nvim_win_set_cursor(win, {
+              vim.api.nvim_buf_line_count(buf),
+              0,
+            })
+          end
+        end
+      end
+      -- Output can arrive after the session ends; scroll again once the
+      -- program's terminal closes.
+      vim.api.nvim_create_autocmd("TermClose", {
+        group = vim.api.nvim_create_augroup("dap_console_scroll", {}),
+        callback = function()
+          vim.schedule(scroll_console)
+        end,
+      })
+
       -- Keep the bottom tray (program output, REPL) open after the session so
       -- print output and tracebacks stay readable; <leader>du closes it.
       local function close_ui()
@@ -127,6 +149,7 @@ return {
         end
         tree_was_open = false
         dapui.open({ layout = 2, reset = true })
+        scroll_console()
       end
       dap.listeners.after.event_initialized.dapui = open_ui
       dap.listeners.before.event_terminated.dapui = close_ui

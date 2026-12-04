@@ -6,7 +6,8 @@ starts: variables and call stack on the right (40 columns), REPL and program
 output in an 8-line bottom tray. The file tree is hidden during the session and
 reopens afterwards if it was open, so the code keeps most of the screen. When
 the session ends the side panel closes but the bottom tray stays, so `print`
-output and tracebacks remain readable; `<leader>du` closes it.
+output and tracebacks remain readable, scrolled to the end where the error line
+is; `<leader>du` closes it.
 
 When the program stops on an uncaught exception, the exception message and
 traceback are also written to the REPL and shown as a notification, because
