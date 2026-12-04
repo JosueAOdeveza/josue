@@ -17,6 +17,15 @@ return {
       },
       renderer = {
         group_empty = true,
+        -- Project name only: the default "path/.." label goes up when clicked.
+        root_folder_label = ":t",
+      },
+      -- Keep the tree inside the project: `-` and ".." cannot go above the
+      -- directory Neovim was opened in.
+      actions = {
+        change_dir = {
+          restrict_above_cwd = true,
+        },
       },
       -- Highlight the current buffer's file in the tree, like VS Code.
       update_focused_file = {
