@@ -2,11 +2,11 @@
 
 [nvim-dap](../nvim/lua/plugins/dap.lua) debugs Python and JavaScript/TypeScript
 (including React) inside Neovim. nvim-dap-ui opens automatically when a session
-starts and closes when it ends: variables, watches, stack and breakpoints on the
-right (40 columns), REPL and program output in an 8-line bottom tray. The file
-tree is hidden during the session and reopens afterwards if it was open, so the
-code keeps most of the screen. The adapters (`debugpy` and `js-debug-adapter`)
-are Mason packages that the editor bootstrap installs on every platform.
+starts and closes when it ends: variables and call stack on the right (40
+columns), REPL and program output in an 8-line bottom tray. The file tree is
+hidden during the session and reopens afterwards if it was open, so the code
+keeps most of the screen. The adapters (`debugpy` and `js-debug-adapter`) are
+Mason packages that the editor bootstrap installs on every platform.
 
 ## Keymaps
 
