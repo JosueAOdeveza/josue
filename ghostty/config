@@ -3,7 +3,7 @@ theme = omtheme
 
 # Font
 font-family = "FiraCode Nerd Font"
-font-size = 14
+font-size = 11
 # Disable Ligatures completely
 font-feature = -calt
 font-feature = -dlig
