@@ -65,6 +65,50 @@ vim.cmd([[
     \ exe "normal! g`\"" | endif
 ]])
 
+-- :q on the last editing window also stops a debug session and closes the file
+-- tree and debug panels, so Neovim exits instead of leaving only those sidebars
+-- (and a running program terminal) behind.
+local function is_sidebar(win)
+  local filetype = vim.bo[vim.api.nvim_win_get_buf(win)].filetype
+  return filetype == "NvimTree"
+    or filetype == "dap-repl"
+    or filetype:match("^dapui_") ~= nil
+end
+local function other_windows(current)
+  return vim.tbl_filter(function(win)
+    return win ~= current and vim.api.nvim_win_get_config(win).relative == ""
+  end, vim.api.nvim_tabpage_list_wins(0))
+end
+vim.api.nvim_create_autocmd("QuitPre", {
+  group = vim.api.nvim_create_augroup("close_sidebars_on_quit", {}),
+  callback = function()
+    local current = vim.api.nvim_get_current_win()
+    -- Also for a modified buffer: with the sidebars gone, :q reports E37
+    -- instead of hiding the unsaved buffer behind the file tree.
+    if is_sidebar(current) then
+      return
+    end
+    for _, win in ipairs(other_windows(current)) do
+      if not is_sidebar(win) then
+        return
+      end
+    end
+    local dap = package.loaded.dap
+    if dap and dap.session() then
+      dap.terminate()
+      vim.wait(3000, function()
+        return dap.session() == nil
+      end, 50)
+    end
+    -- Ending the session can reopen panels; close whatever is there now.
+    for _, win in ipairs(other_windows(current)) do
+      if is_sidebar(win) then
+        pcall(vim.api.nvim_win_close, win, true)
+      end
+    end
+  end,
+})
+
 -- highlight on yank
 vim.api.nvim_create_autocmd("TextYankPost", {
   callback = function()

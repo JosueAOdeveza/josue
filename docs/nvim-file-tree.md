@@ -11,3 +11,6 @@ on the left. It replaces netrw, so `nvim .` opens the tree too.
 - Mouse is enabled (`vim.opt.mouse = "a"`): click to open files and folders.
 - auto-session closes the tree before saving, so restored sessions do not keep
   an empty tree buffer.
+- `:q` on the last code window also closes the tree and any debug panels
+  (stopping a running debug session), so Neovim exits in one step. With unsaved
+  changes it reports `E37` instead; use `:wq` or `:q!`.

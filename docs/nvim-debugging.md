@@ -7,7 +7,8 @@ output in an 8-line bottom tray. The file tree is hidden during the session and
 reopens afterwards if it was open, so the code keeps most of the screen. When
 the session ends the side panel closes but the bottom tray stays, so `print`
 output and tracebacks remain readable, scrolled to the end where the error line
-is; `<leader>du` closes it.
+is; `<leader>du` closes it. `:q` on the last code window stops the session and
+closes the panels and file tree, so Neovim exits.
 
 When the program stops on an uncaught exception, the exception message and
 traceback are also written to the REPL and shown as a notification, because
