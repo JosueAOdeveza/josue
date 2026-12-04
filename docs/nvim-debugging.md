@@ -9,6 +9,7 @@ are Mason packages that the editor bootstrap installs on every platform.
 
 | Key          | Action                                   |
 | ------------ | ---------------------------------------- |
+| `<F9>`       | Toggle breakpoint                        |
 | `<leader>db` | Toggle breakpoint                        |
 | `<leader>dB` | Conditional breakpoint                   |
 | `<F5>`       | Start / continue (picks a configuration) |
@@ -20,6 +21,9 @@ are Mason packages that the editor bootstrap installs on every platform.
 | `<leader>dx` | Stop                                     |
 | `<leader>dr` | Open REPL                                |
 | `<leader>du` | Toggle debug UI                          |
+
+The function keys also work in insert mode: they leave insert mode first.
+`<leader>` mappings work only in normal mode; in insert mode they type text.
 
 ## Configurations
 

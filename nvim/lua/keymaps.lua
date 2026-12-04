@@ -100,16 +100,26 @@ map(
 )
 
 -- Debugging (nvim-dap); requiring "dap" lazy-loads the plugin.
+-- Function keys also work in insert mode (leaving it first), since typing
+-- <leader>db there only inserts text.
 local function dap(method, ...)
   local args = { ... }
   return function()
+    vim.cmd.stopinsert()
     require("dap")[method](unpack(args))
   end
 end
-map("n", "<F5>", dap("continue"), { desc = "Debug: start/continue" })
-map("n", "<F10>", dap("step_over"), { desc = "Debug: step over" })
-map("n", "<F11>", dap("step_into"), { desc = "Debug: step into" })
-map("n", "<F12>", dap("step_out"), { desc = "Debug: step out" })
+local debug_modes = { "n", "i" }
+map(debug_modes, "<F5>", dap("continue"), { desc = "Debug: start/continue" })
+map(
+  debug_modes,
+  "<F9>",
+  dap("toggle_breakpoint"),
+  { desc = "Toggle breakpoint" }
+)
+map(debug_modes, "<F10>", dap("step_over"), { desc = "Debug: step over" })
+map(debug_modes, "<F11>", dap("step_into"), { desc = "Debug: step into" })
+map(debug_modes, "<F12>", dap("step_out"), { desc = "Debug: step out" })
 map("n", "<leader>db", dap("toggle_breakpoint"), { desc = "Toggle breakpoint" })
 map("n", "<leader>dB", function()
   require("dap").set_breakpoint(vim.fn.input("Breakpoint condition: "))
