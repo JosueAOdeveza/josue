@@ -116,16 +116,44 @@ return {
         end
         dapui.open()
       end
+      -- Keep the bottom tray (program output, REPL) open after the session so
+      -- print output and tracebacks stay readable; <leader>du closes it.
       local function close_ui()
+        -- Close the tray too before reopening the tree: the tree's split would
+        -- squeeze the output terminal to one column and lose its text.
         dapui.close()
         if tree_was_open and not tree.is_visible() then
           tree.toggle({ focus = false })
         end
         tree_was_open = false
+        dapui.open({ layout = 2, reset = true })
       end
       dap.listeners.after.event_initialized.dapui = open_ui
       dap.listeners.before.event_terminated.dapui = close_ui
       dap.listeners.before.event_exited.dapui = close_ui
+
+      -- Diagnostics hide virtual text, so nvim-dap's exception diagnostic is
+      -- easy to miss: also print the error and traceback in the REPL.
+      dap.listeners.after.event_stopped.exception_info = function(session, body)
+        if body.reason ~= "exception" then
+          return
+        end
+        session:request(
+          "exceptionInfo",
+          { threadId = body.threadId },
+          function(err, info)
+            if err or not info then
+              return
+            end
+            local message = info.description or info.exceptionId
+            local trace = info.details and info.details.stackTrace
+            require("dap.repl").append(
+              "Exception: " .. message .. (trace and ("\n" .. trace) or "")
+            )
+            vim.notify(message, vim.log.levels.ERROR, { title = "Debug" })
+          end
+        )
+      end
 
       -- Mason's debugpy-adapter runs the adapter; the debugged program uses
       -- the project's interpreter (VIRTUAL_ENV, ./.venv, ./venv, or python3).

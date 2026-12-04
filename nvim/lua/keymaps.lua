@@ -128,8 +128,17 @@ map("n", "<leader>dc", dap("run_to_cursor"), { desc = "Debug: run to cursor" })
 map("n", "<leader>dl", dap("run_last"), { desc = "Debug: rerun last" })
 map("n", "<leader>dx", dap("terminate"), { desc = "Debug: stop" })
 map("n", "<leader>dr", dap("repl_open"), { desc = "Debug: open REPL" })
+-- Close every debug panel if any is open (the output tray stays open after a
+-- session), otherwise open them all. dapui.toggle() flips each one instead.
 map("n", "<leader>du", function()
-  require("dapui").toggle()
+  local dapui = require("dapui")
+  for _, win in ipairs(vim.api.nvim_tabpage_list_wins(0)) do
+    local filetype = vim.bo[vim.api.nvim_win_get_buf(win)].filetype
+    if filetype:match("^dapui_") or filetype == "dap-repl" then
+      return dapui.close()
+    end
+  end
+  dapui.open({ reset = true })
 end, { desc = "Debug: toggle UI" })
 
 -- Buffers

@@ -2,10 +2,16 @@
 
 [nvim-dap](../nvim/lua/plugins/dap.lua) debugs Python and JavaScript/TypeScript
 (including React) inside Neovim. nvim-dap-ui opens automatically when a session
-starts and closes when it ends: variables and call stack on the right (40
-columns), REPL and program output in an 8-line bottom tray. The file tree is
-hidden during the session and reopens afterwards if it was open, so the code
-keeps most of the screen. The adapters (`debugpy` and `js-debug-adapter`) are
+starts: variables and call stack on the right (40 columns), REPL and program
+output in an 8-line bottom tray. The file tree is hidden during the session and
+reopens afterwards if it was open, so the code keeps most of the screen. When
+the session ends the side panel closes but the bottom tray stays, so `print`
+output and tracebacks remain readable; `<leader>du` closes it.
+
+When the program stops on an uncaught exception, the exception message and
+traceback are also written to the REPL and shown as a notification, because
+diagnostic virtual text (where nvim-dap reports them) is disabled; `gl` on the
+line shows the same text. The adapters (`debugpy` and `js-debug-adapter`) are
 Mason packages that the editor bootstrap installs on every platform.
 
 ## Keymaps
@@ -23,7 +29,7 @@ Mason packages that the editor bootstrap installs on every platform.
 | `<leader>dl` | Rerun last configuration                 |
 | `<leader>dx` | Stop                                     |
 | `<leader>dr` | Open REPL                                |
-| `<leader>du` | Toggle debug UI                          |
+| `<leader>du` | Close all debug panels / open them all   |
 
 The function keys also work in insert mode: they leave insert mode first.
 `<leader>` mappings work only in normal mode; in insert mode they type text.
