@@ -83,10 +83,51 @@ return {
         linehl = "Visual",
       })
 
-      dapui.setup()
-      dap.listeners.after.event_initialized.dapui = dapui.open
-      dap.listeners.before.event_terminated.dapui = dapui.close
-      dap.listeners.before.event_exited.dapui = dapui.close
+      -- Panels on the right and a short bottom tray keep the code wide. On the
+      -- left they sat beside nvim-tree, which absorbed their width on close.
+      dapui.setup({
+        layouts = {
+          {
+            position = "right",
+            size = 40,
+            elements = {
+              { id = "scopes", size = 0.4 },
+              { id = "watches", size = 0.2 },
+              { id = "stacks", size = 0.2 },
+              { id = "breakpoints", size = 0.2 },
+            },
+          },
+          {
+            position = "bottom",
+            size = 8,
+            elements = {
+              { id = "repl", size = 0.5 },
+              { id = "console", size = 0.5 },
+            },
+          },
+        },
+      })
+
+      -- Hide the file tree while debugging and bring it back afterwards.
+      local tree = require("nvim-tree.api").tree
+      local tree_was_open = false
+      local function open_ui()
+        tree_was_open = tree.is_visible()
+        if tree_was_open then
+          tree.close()
+        end
+        dapui.open()
+      end
+      local function close_ui()
+        dapui.close()
+        if tree_was_open and not tree.is_visible() then
+          tree.toggle({ focus = false })
+        end
+        tree_was_open = false
+      end
+      dap.listeners.after.event_initialized.dapui = open_ui
+      dap.listeners.before.event_terminated.dapui = close_ui
+      dap.listeners.before.event_exited.dapui = close_ui
 
       -- Mason's debugpy-adapter runs the adapter; the debugged program uses
       -- the project's interpreter (VIRTUAL_ENV, ./.venv, ./venv, or python3).
